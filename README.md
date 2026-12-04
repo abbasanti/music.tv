@@ -1,54 +1,29 @@
 # Metrolist TV
 
-Cliente de música para Android TV, inspirado en la experiencia de Metrolist pero construido como proyecto base independiente.
+Esqueleto de app de música para Android TV (Kotlin + Compose for TV + Media3).
+Proyecto independiente: no contiene código de Metrolist. Si incorporás código de Metrolist, el resultado debe cumplir GPL-3.0.
 
-> Este repositorio contiene un **esqueleto inicial**, no código de Metrolist. Antes de publicar una app que use código, assets o lógica de Metrolist, revisá su licencia GPL-3.0 y las obligaciones de código fuente derivadas.
+## Compilar en tu PC
+1. Instalá Android Studio (trae JDK 17 y Android SDK).
+2. Abrí esta carpeta como proyecto y esperá la sincronización de Gradle.
+3. Menú Build > Build APK(s). El APK queda en `app/build/outputs/apk/debug/`.
 
-## Objetivo
+Por terminal (con Gradle 8.9 instalado): `gradle :app:assembleDebug`
 
-Crear una app de Android TV para explorar y reproducir música, optimizada para control remoto, reproducción en segundo plano y biblioteca local.
-
-## Stack previsto
-
-- Kotlin
-- Jetpack Compose for TV
-- Media3 / ExoPlayer
-- Room
-- DataStore
-- WorkManager
-- Hilt
-
-## Estructura
-
-```text
-app/
-  src/main/
-    AndroidManifest.xml
-    java/com/example/metrolisttv/
-      MainActivity.kt
-      ui/
-        theme/
-      tv/
-        HomeScreen.kt
-        SearchScreen.kt
-        LibraryScreen.kt
-        NowPlayingScreen.kt
-      playback/
-        MusicService.kt
-      data/
-        local/
-          AppDatabase.kt
+## Subir a GitHub
+```bash
+git init
+git add .
+git commit -m "Initial commit"
+git branch -M main
+git remote add origin https://github.com/TU_USUARIO/TU_REPO.git
+git push -u origin main
 ```
+Subí el CONTENIDO de esta carpeta a la raíz del repo (no la carpeta contenedora).
 
-## Próximos pasos
+## APK automático
+El workflow `.github/workflows/build-apk.yml` compila el APK debug en cada push a `main`.
+Descargalo desde Actions > ejecución > Artifacts. No requiere `gradlew`: instala Gradle 8.9 por sí mismo.
 
-1. Implementar navegación TV con foco por D-pad.
-2. Agregar Media3 y un servicio de reproducción en segundo plano.
-3. Definir modelos de canción, artista, álbum y playlist.
-4. Implementar búsqueda por voz y teclado.
-5. Agregar Room para favoritos, historial y descargas.
-6. Crear pruebas para repositorios, reproductor y navegación.
-
-## Licencia
-
-Elegí una licencia para este scaffold antes de publicarlo. Si incorporás código de Metrolist, el proyecto resultante deberá cumplir GPL-3.0.
+## Opcional: Gradle Wrapper
+Con Gradle instalado: `gradle wrapper --gradle-version 8.9` y subí `gradlew`, `gradlew.bat` y `gradle/`.
